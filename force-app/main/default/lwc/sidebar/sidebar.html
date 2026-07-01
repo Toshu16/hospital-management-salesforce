@@ -1,0 +1,98 @@
+<template>
+    <button
+        class="sidebar__mobile-toggle slds-button slds-button_icon slds-button_icon-container"
+        type="button"
+        title="Toggle navigation"
+        aria-label="Toggle navigation"
+        onclick={handleMobileToggle}
+    >
+        <lightning-icon icon-name="utility:rows" size="small" alternative-text="Menu"></lightning-icon>
+    </button>
+
+    <template if:true={isMobileOpen}>
+        <div
+            class="sidebar__overlay"
+            role="presentation"
+            onclick={handleOverlayClick}
+        ></div>
+    </template>
+
+    <aside class={sidebarClass} onkeydown={handleKeyDown} aria-label="Main navigation">
+        <div class="sidebar__header">
+            <div class="sidebar__logo">
+                <div class="sidebar__logo-icon">
+                    <lightning-icon
+                        icon-name="utility:heart"
+                        size="small"
+                        alternative-text="Hospital logo"
+                    ></lightning-icon>
+                </div>
+                <template if:false={isCollapsed}>
+                    <div class="sidebar__brand">
+                        <span class="sidebar__brand-name">MediCare</span>
+                        <span class="sidebar__brand-tagline">Hospital Management</span>
+                    </div>
+                </template>
+            </div>
+            <button
+                class="sidebar__collapse-btn slds-button slds-button_icon"
+                type="button"
+                title={collapseLabel}
+                aria-label={collapseLabel}
+                onclick={handleToggleCollapse}
+            >
+                <lightning-icon
+                    icon-name={collapseIcon}
+                    size="x-small"
+                    alternative-text={collapseLabel}
+                ></lightning-icon>
+            </button>
+        </div>
+
+        <nav class="sidebar__nav" role="navigation">
+            <ul class="sidebar__nav-list" role="list">
+                <template for:each={menuItemsWithState} for:item="item">
+                    <li key={item.id} class="sidebar__nav-list-item" role="listitem">
+                        <button
+                            class={item.itemClass}
+                            type="button"
+                            data-id={item.id}
+                            aria-current={item.ariaCurrent}
+                            title={item.label}
+                            onclick={handleMenuClick}
+                        >
+                            <lightning-icon
+                                icon-name={item.icon}
+                                size="x-small"
+                                class="sidebar__nav-icon"
+                                alternative-text={item.label}
+                            ></lightning-icon>
+                            <template if:false={isCollapsed}>
+                                <span class="sidebar__nav-label">{item.label}</span>
+                            </template>
+                        </button>
+                    </li>
+                </template>
+            </ul>
+        </nav>
+
+        <div class="sidebar__footer">
+            <button
+                class="sidebar__logout"
+                type="button"
+                title="Logout"
+                onclick={handleLogout}
+            >
+                <lightning-icon
+                    icon-name="utility:logout"
+                    size="x-small"
+                    class="sidebar__nav-icon"
+                    alternative-text="Logout"
+                ></lightning-icon>
+                <template if:false={isCollapsed}>
+                    <span class="sidebar__nav-label">Logout</span>
+                </template>
+            </button>
+        </div>
+    </aside>
+</template>
