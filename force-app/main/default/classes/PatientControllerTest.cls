@@ -5,6 +5,11 @@
 @IsTest
 private class PatientControllerTest {
 
+    @TestSetup
+    static void setupPermissions() {
+        HospitalTestHelper.getPrivilegedUser();
+    }
+
     /**
      * Creates a test patient record with sample data.
      * @return Patient__c test record (not inserted)
@@ -25,19 +30,21 @@ private class PatientControllerTest {
      */
     @IsTest
     static void testGetPatients() {
-        insert buildTestPatient();
+        System.runAs(HospitalTestHelper.getPrivilegedUser()) {
+            insert buildTestPatient();
 
-        Test.startTest();
-        List<Patient__c> patients = PatientController.getPatients();
-        Test.stopTest();
+            Test.startTest();
+            List<Patient__c> patients = PatientController.getPatients();
+            Test.stopTest();
 
-        System.assertNotEquals(null, patients, 'Patient list should not be null');
-        System.assertEquals(1, patients.size(), 'Should return one patient');
-        System.assertEquals(
-            'John Doe',
-            patients[0].Patient_Name__c,
-            'Patient name should match'
-        );
+            System.assertNotEquals(null, patients, 'Patient list should not be null');
+            System.assertEquals(1, patients.size(), 'Should return one patient');
+            System.assertEquals(
+                'John Doe',
+                patients[0].Patient_Name__c,
+                'Patient name should match'
+            );
+        }
     }
 
     /**
@@ -45,20 +52,22 @@ private class PatientControllerTest {
      */
     @IsTest
     static void testGetPatientById() {
-        Patient__c patient = buildTestPatient();
-        insert patient;
+        System.runAs(HospitalTestHelper.getPrivilegedUser()) {
+            Patient__c patient = buildTestPatient();
+            insert patient;
 
-        Test.startTest();
-        Patient__c result = PatientController.getPatientById(patient.Id);
-        Test.stopTest();
+            Test.startTest();
+            Patient__c result = PatientController.getPatientById(patient.Id);
+            Test.stopTest();
 
-        System.assertNotEquals(null, result, 'Patient should not be null');
-        System.assertEquals(patient.Id, result.Id, 'Ids should match');
-        System.assertEquals(
-            'John Doe',
-            result.Patient_Name__c,
-            'Patient name should match'
-        );
+            System.assertNotEquals(null, result, 'Patient should not be null');
+            System.assertEquals(patient.Id, result.Id, 'Ids should match');
+            System.assertEquals(
+                'John Doe',
+                result.Patient_Name__c,
+                'Patient name should match'
+            );
+        }
     }
 
     /**
@@ -66,17 +75,19 @@ private class PatientControllerTest {
      */
     @IsTest
     static void testGetPatientByIdNullId() {
-        Boolean exceptionThrown = false;
+        System.runAs(HospitalTestHelper.getPrivilegedUser()) {
+            Boolean exceptionThrown = false;
 
-        Test.startTest();
-        try {
-            PatientController.getPatientById(null);
-        } catch (AuraHandledException e) {
-            exceptionThrown = true;
+            Test.startTest();
+            try {
+                PatientController.getPatientById(null);
+            } catch (AuraHandledException e) {
+                exceptionThrown = true;
+            }
+            Test.stopTest();
+
+            System.assert(exceptionThrown, 'AuraHandledException should be thrown');
         }
-        Test.stopTest();
-
-        System.assert(exceptionThrown, 'AuraHandledException should be thrown');
     }
 
     /**
@@ -84,18 +95,20 @@ private class PatientControllerTest {
      */
     @IsTest
     static void testGetPatientByIdNotFound() {
-        Id fakeId = getFakePatientId();
-        Boolean exceptionThrown = false;
+        System.runAs(HospitalTestHelper.getPrivilegedUser()) {
+            Id fakeId = getFakePatientId();
+            Boolean exceptionThrown = false;
 
-        Test.startTest();
-        try {
-            PatientController.getPatientById(fakeId);
-        } catch (AuraHandledException e) {
-            exceptionThrown = true;
+            Test.startTest();
+            try {
+                PatientController.getPatientById(fakeId);
+            } catch (AuraHandledException e) {
+                exceptionThrown = true;
+            }
+            Test.stopTest();
+
+            System.assert(exceptionThrown, 'AuraHandledException should be thrown');
         }
-        Test.stopTest();
-
-        System.assert(exceptionThrown, 'AuraHandledException should be thrown');
     }
 
     /**
@@ -103,25 +116,27 @@ private class PatientControllerTest {
      */
     @IsTest
     static void testCreatePatient() {
-        Patient__c patient = buildTestPatient();
+        System.runAs(HospitalTestHelper.getPrivilegedUser()) {
+            Patient__c patient = buildTestPatient();
 
-        Test.startTest();
-        Patient__c result = PatientController.createPatient(patient);
-        Test.stopTest();
+            Test.startTest();
+            Patient__c result = PatientController.createPatient(patient);
+            Test.stopTest();
 
-        System.assertNotEquals(null, result.Id, 'Record should have an Id');
-        System.assertEquals(
-            'John Doe',
-            result.Patient_Name__c,
-            'Patient name should match'
-        );
+            System.assertNotEquals(null, result.Id, 'Record should have an Id');
+            System.assertEquals(
+                'John Doe',
+                result.Patient_Name__c,
+                'Patient name should match'
+            );
 
-        List<Patient__c> stored = [
-            SELECT Id, Patient_Name__c
-            FROM Patient__c
-            WHERE Id = :result.Id
-        ];
-        System.assertEquals(1, stored.size(), 'Record should exist in database');
+            List<Patient__c> stored = [
+                SELECT Id, Patient_Name__c
+                FROM Patient__c
+                WHERE Id = :result.Id
+            ];
+            System.assertEquals(1, stored.size(), 'Record should exist in database');
+        }
     }
 
     /**
@@ -129,18 +144,20 @@ private class PatientControllerTest {
      */
     @IsTest
     static void testCreatePatientMissingName() {
-        Patient__c patient = new Patient__c();
-        Boolean exceptionThrown = false;
+        System.runAs(HospitalTestHelper.getPrivilegedUser()) {
+            Patient__c patient = new Patient__c();
+            Boolean exceptionThrown = false;
 
-        Test.startTest();
-        try {
-            PatientController.createPatient(patient);
-        } catch (AuraHandledException e) {
-            exceptionThrown = true;
+            Test.startTest();
+            try {
+                PatientController.createPatient(patient);
+            } catch (AuraHandledException e) {
+                exceptionThrown = true;
+            }
+            Test.stopTest();
+
+            System.assert(exceptionThrown, 'AuraHandledException should be thrown');
         }
-        Test.stopTest();
-
-        System.assert(exceptionThrown, 'AuraHandledException should be thrown');
     }
 
     /**
@@ -148,17 +165,19 @@ private class PatientControllerTest {
      */
     @IsTest
     static void testUpdatePatient() {
-        Patient__c patient = buildTestPatient();
-        insert patient;
-        patient.Patient_Name__c = 'Jane Doe';
-        patient.Phone__c = '5550200200';
+        System.runAs(HospitalTestHelper.getPrivilegedUser()) {
+            Patient__c patient = buildTestPatient();
+            insert patient;
+            patient.Patient_Name__c = 'Jane Doe';
+            patient.Phone__c = '5550200200';
 
-        Test.startTest();
-        Patient__c result = PatientController.updatePatient(patient);
-        Test.stopTest();
+            Test.startTest();
+            Patient__c result = PatientController.updatePatient(patient);
+            Test.stopTest();
 
-        System.assertEquals('Jane Doe', result.Patient_Name__c);
-        System.assertEquals('5550200200', result.Phone__c);
+            System.assertEquals('Jane Doe', result.Patient_Name__c);
+            System.assertEquals('5550200200', result.Phone__c);
+        }
     }
 
     /**
@@ -166,18 +185,20 @@ private class PatientControllerTest {
      */
     @IsTest
     static void testUpdatePatientMissingId() {
-        Patient__c patient = buildTestPatient();
-        Boolean exceptionThrown = false;
+        System.runAs(HospitalTestHelper.getPrivilegedUser()) {
+            Patient__c patient = buildTestPatient();
+            Boolean exceptionThrown = false;
 
-        Test.startTest();
-        try {
-            PatientController.updatePatient(patient);
-        } catch (AuraHandledException e) {
-            exceptionThrown = true;
+            Test.startTest();
+            try {
+                PatientController.updatePatient(patient);
+            } catch (AuraHandledException e) {
+                exceptionThrown = true;
+            }
+            Test.stopTest();
+
+            System.assert(exceptionThrown, 'AuraHandledException should be thrown');
         }
-        Test.stopTest();
-
-        System.assert(exceptionThrown, 'AuraHandledException should be thrown');
     }
 
     /**
@@ -185,19 +206,21 @@ private class PatientControllerTest {
      */
     @IsTest
     static void testDeletePatient() {
-        Patient__c patient = buildTestPatient();
-        insert patient;
+        System.runAs(HospitalTestHelper.getPrivilegedUser()) {
+            Patient__c patient = buildTestPatient();
+            insert patient;
 
-        Test.startTest();
-        PatientController.deletePatient(patient.Id);
-        Test.stopTest();
+            Test.startTest();
+            PatientController.deletePatient(patient.Id);
+            Test.stopTest();
 
-        List<Patient__c> remaining = [
-            SELECT Id
-            FROM Patient__c
-            WHERE Id = :patient.Id
-        ];
-        System.assertEquals(0, remaining.size(), 'Patient should be deleted');
+            List<Patient__c> remaining = [
+                SELECT Id
+                FROM Patient__c
+                WHERE Id = :patient.Id
+            ];
+            System.assertEquals(0, remaining.size(), 'Patient should be deleted');
+        }
     }
 
     /**
@@ -205,17 +228,19 @@ private class PatientControllerTest {
      */
     @IsTest
     static void testDeletePatientNullId() {
-        Boolean exceptionThrown = false;
+        System.runAs(HospitalTestHelper.getPrivilegedUser()) {
+            Boolean exceptionThrown = false;
 
-        Test.startTest();
-        try {
-            PatientController.deletePatient(null);
-        } catch (AuraHandledException e) {
-            exceptionThrown = true;
+            Test.startTest();
+            try {
+                PatientController.deletePatient(null);
+            } catch (AuraHandledException e) {
+                exceptionThrown = true;
+            }
+            Test.stopTest();
+
+            System.assert(exceptionThrown, 'AuraHandledException should be thrown');
         }
-        Test.stopTest();
-
-        System.assert(exceptionThrown, 'AuraHandledException should be thrown');
     }
 
     /**
@@ -223,17 +248,19 @@ private class PatientControllerTest {
      */
     @IsTest
     static void testGetPatientByIdInvalidSObjectType() {
-        Boolean exceptionThrown = false;
+        System.runAs(HospitalTestHelper.getPrivilegedUser()) {
+            Boolean exceptionThrown = false;
 
-        Test.startTest();
-        try {
-            PatientController.getPatientById(UserInfo.getUserId());
-        } catch (AuraHandledException e) {
-            exceptionThrown = true;
+            Test.startTest();
+            try {
+                PatientController.getPatientById(UserInfo.getUserId());
+            } catch (AuraHandledException e) {
+                exceptionThrown = true;
+            }
+            Test.stopTest();
+
+            System.assert(exceptionThrown, 'AuraHandledException should be thrown');
         }
-        Test.stopTest();
-
-        System.assert(exceptionThrown, 'AuraHandledException should be thrown');
     }
 
     /**
@@ -241,17 +268,19 @@ private class PatientControllerTest {
      */
     @IsTest
     static void testCreatePatientNullData() {
-        Boolean exceptionThrown = false;
+        System.runAs(HospitalTestHelper.getPrivilegedUser()) {
+            Boolean exceptionThrown = false;
 
-        Test.startTest();
-        try {
-            PatientController.createPatient(null);
-        } catch (AuraHandledException e) {
-            exceptionThrown = true;
+            Test.startTest();
+            try {
+                PatientController.createPatient(null);
+            } catch (AuraHandledException e) {
+                exceptionThrown = true;
+            }
+            Test.stopTest();
+
+            System.assert(exceptionThrown, 'AuraHandledException should be thrown');
         }
-        Test.stopTest();
-
-        System.assert(exceptionThrown, 'AuraHandledException should be thrown');
     }
 
     /**
@@ -259,19 +288,21 @@ private class PatientControllerTest {
      */
     @IsTest
     static void testCreatePatientDmlFailure() {
-        Patient__c patient = buildTestPatient();
-        patient.Phone__c = '123';
-        Boolean exceptionThrown = false;
+        System.runAs(HospitalTestHelper.getPrivilegedUser()) {
+            Patient__c patient = buildTestPatient();
+            patient.Email__c = 'invalid-email';
+            Boolean exceptionThrown = false;
 
-        Test.startTest();
-        try {
-            PatientController.createPatient(patient);
-        } catch (AuraHandledException e) {
-            exceptionThrown = true;
+            Test.startTest();
+            try {
+                PatientController.createPatient(patient);
+            } catch (AuraHandledException e) {
+                exceptionThrown = true;
+            }
+            Test.stopTest();
+
+            System.assert(exceptionThrown, 'AuraHandledException should be thrown');
         }
-        Test.stopTest();
-
-        System.assert(exceptionThrown, 'AuraHandledException should be thrown');
     }
 
     /**
@@ -279,20 +310,22 @@ private class PatientControllerTest {
      */
     @IsTest
     static void testUpdatePatientDmlFailure() {
-        Patient__c patient = buildTestPatient();
-        insert patient;
-        patient.Phone__c = '123';
-        Boolean exceptionThrown = false;
+        System.runAs(HospitalTestHelper.getPrivilegedUser()) {
+            Patient__c patient = buildTestPatient();
+            insert patient;
+            patient.Email__c = 'invalid-email';
+            Boolean exceptionThrown = false;
 
-        Test.startTest();
-        try {
-            PatientController.updatePatient(patient);
-        } catch (AuraHandledException e) {
-            exceptionThrown = true;
+            Test.startTest();
+            try {
+                PatientController.updatePatient(patient);
+            } catch (AuraHandledException e) {
+                exceptionThrown = true;
+            }
+            Test.stopTest();
+
+            System.assert(exceptionThrown, 'AuraHandledException should be thrown');
         }
-        Test.stopTest();
-
-        System.assert(exceptionThrown, 'AuraHandledException should be thrown');
     }
 
     /**
@@ -300,18 +333,20 @@ private class PatientControllerTest {
      */
     @IsTest
     static void testDeletePatientNotFound() {
-        Id fakeId = getFakePatientId();
-        Boolean exceptionThrown = false;
+        System.runAs(HospitalTestHelper.getPrivilegedUser()) {
+            Id fakeId = getFakePatientId();
+            Boolean exceptionThrown = false;
 
-        Test.startTest();
-        try {
-            PatientController.deletePatient(fakeId);
-        } catch (AuraHandledException e) {
-            exceptionThrown = true;
+            Test.startTest();
+            try {
+                PatientController.deletePatient(fakeId);
+            } catch (AuraHandledException e) {
+                exceptionThrown = true;
+            }
+            Test.stopTest();
+
+            System.assert(exceptionThrown, 'AuraHandledException should be thrown');
         }
-        Test.stopTest();
-
-        System.assert(exceptionThrown, 'AuraHandledException should be thrown');
     }
 
     /**
@@ -319,17 +354,19 @@ private class PatientControllerTest {
      */
     @IsTest
     static void testDeletePatientInvalidSObjectType() {
-        Boolean exceptionThrown = false;
+        System.runAs(HospitalTestHelper.getPrivilegedUser()) {
+            Boolean exceptionThrown = false;
 
-        Test.startTest();
-        try {
-            PatientController.deletePatient(UserInfo.getUserId());
-        } catch (AuraHandledException e) {
-            exceptionThrown = true;
+            Test.startTest();
+            try {
+                PatientController.deletePatient(UserInfo.getUserId());
+            } catch (AuraHandledException e) {
+                exceptionThrown = true;
+            }
+            Test.stopTest();
+
+            System.assert(exceptionThrown, 'AuraHandledException should be thrown');
         }
-        Test.stopTest();
-
-        System.assert(exceptionThrown, 'AuraHandledException should be thrown');
     }
 
     /**

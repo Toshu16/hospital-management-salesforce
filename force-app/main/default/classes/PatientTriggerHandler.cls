@@ -33,8 +33,10 @@ public with sharing class PatientTriggerHandler {
      */
     private void updateStatusOnInsert(List<Patient__c> newPatients) {
         for (Patient__c patient : newPatients) {
-            if (String.isBlank(patient.Status__c)) {
-                patient.Status__c = resolveInsertStatus(patient);
+            if (patient.Appointment__c != null) {
+                patient.Status__c = STATUS_SCHEDULED;
+            } else if (String.isBlank(patient.Status__c)) {
+                patient.Status__c = STATUS_REGISTERED;
             }
         }
     }

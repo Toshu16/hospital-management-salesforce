@@ -1,0 +1,145 @@
+<template>
+    <div class="hospital-dashboard slds-grid slds-wrap">
+        <div class="hospital-dashboard__sidebar slds-col slds-size_1-of-1 slds-large-size_2-of-12">
+            <c-sidebar
+                active-menu={activeSidebarMenu}
+                onnavigate={handleNavigation}
+                onlogout={handleLogout}
+            ></c-sidebar>
+        </div>
+
+        <div class="hospital-dashboard__main slds-col slds-size_1-of-1 slds-large-size_10-of-12 slds-grid slds-grid_vertical">
+            <header class="hospital-dashboard__header slds-col">
+                <div class="slds-grid slds-grid_vertical-align-center slds-p-horizontal_medium slds-p-vertical_small">
+                    <div class="slds-col slds-grow-none">
+                        <h1 class="hospital-dashboard__title slds-text-heading_medium slds-truncate">
+                            MediCare Hospital
+                        </h1>
+                    </div>
+
+                    <div class="slds-col slds-grow slds-p-horizontal_medium">
+                        <div class="slds-form-element">
+                            <label class="slds-assistive-text" for="global-search">Search</label>
+                            <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_left">
+                                <lightning-icon
+                                    icon-name="utility:search"
+                                    size="x-small"
+                                    class="slds-input__icon slds-input__icon_left"
+                                    alternative-text="Search"
+                                ></lightning-icon>
+                                <input
+                                    id="global-search"
+                                    type="search"
+                                    class="slds-input hospital-dashboard__search"
+                                    placeholder="Search patients, doctors, appointments..."
+                                />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slds-col slds-grow-none">
+                        <div class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small">
+                            <div class="slds-col">
+                                <button
+                                    class="slds-button slds-button_icon slds-button_icon-container hospital-dashboard__icon-btn"
+                                    type="button"
+                                    title="Notifications"
+                                    aria-label="Notifications"
+                                >
+                                    <lightning-icon
+                                        icon-name="utility:notification"
+                                        size="small"
+                                        alternative-text="Notifications"
+                                    ></lightning-icon>
+                                </button>
+                            </div>
+                            <div class="slds-col">
+                                <span class="slds-avatar slds-avatar_circle slds-avatar_medium hospital-dashboard__avatar">
+                                    <abbr class="slds-avatar__initials" title="Admin User">AU</abbr>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="hospital-dashboard__content slds-col slds-grow">
+                <template if:true={isDashboard}>
+                    <c-dashboard></c-dashboard>
+                </template>
+
+                <template if:true={isPatients}>
+                    <c-patient-list
+                        refresh-token={patientRefreshToken}
+                        onadd={handleAddPatient}
+                        onview={handleViewPatient}
+                        onedit={handleEditPatient}
+                    ></c-patient-list>
+                </template>
+
+                <template if:true={isPatientForm}>
+                    <c-patient-form
+                        record-id={selectedPatientId}
+                        view-mode={patientViewMode}
+                        onsaved={handlePatientSaved}
+                        oncancel={handlePatientCancel}
+                    ></c-patient-form>
+                </template>
+
+                <template if:true={isDoctors}>
+                    <c-doctor-list
+                        refresh-token={doctorRefreshToken}
+                        onadd={handleAddDoctor}
+                        onview={handleViewDoctor}
+                        onedit={handleEditDoctor}
+                    ></c-doctor-list>
+                </template>
+
+                <template if:true={isDoctorForm}>
+                    <c-doctor-form
+                        record-id={selectedDoctorId}
+                        view-mode={doctorViewMode}
+                        onsaved={handleDoctorSaved}
+                        oncancel={handleDoctorCancel}
+                    ></c-doctor-form>
+                </template>
+
+                <template if:true={isAppointments}>
+                    <c-appointment-list
+                        refresh-token={appointmentRefreshToken}
+                        onadd={handleAddAppointment}
+                        onview={handleViewAppointment}
+                        onedit={handleEditAppointment}
+                    ></c-appointment-list>
+                </template>
+
+                <template if:true={isAppointmentForm}>
+                    <c-appointment-form
+                        record-id={selectedAppointmentId}
+                        view-mode={appointmentViewMode}
+                        onsaved={handleAppointmentSaved}
+                        oncancel={handleAppointmentCancel}
+                    ></c-appointment-form>
+                </template>
+
+                <template if:true={isStaff}>
+                    <c-staff-list
+                        refresh-token={staffRefreshToken}
+                        onadd={handleAddStaff}
+                        onview={handleViewStaff}
+                        onedit={handleEditStaff}
+                    ></c-staff-list>
+                </template>
+
+                <template if:true={isStaffForm}>
+                    <c-staff-form
+                        record-id={selectedStaffId}
+                        view-mode={staffViewMode}
+                        onsaved={handleStaffSaved}
+                        oncancel={handleStaffCancel}
+                    ></c-staff-form>
+                </template>
+            </main>
+        </div>
+    </div>
+</template>

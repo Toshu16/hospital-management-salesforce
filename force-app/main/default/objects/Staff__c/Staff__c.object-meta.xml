@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Staff records for hospital management</description>
+    <enableActivities>true</enableActivities>
+    <label>Staff</label>
+    <nameField>
+        <displayFormat>S-{0000}</displayFormat>
+        <label>Staff Number</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Staff</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+</CustomObject>

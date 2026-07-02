@@ -1,0 +1,86 @@
+:host {
+    display: block;
+    min-height: 100vh;
+    background-color: #f3f6f9;
+}
+
+.hospital-dashboard {
+    min-height: 100vh;
+    margin: 0;
+}
+
+.hospital-dashboard__sidebar {
+    padding: 0;
+    width: 0;
+    flex: 0 0 0;
+}
+
+.hospital-dashboard__main {
+    min-height: 100vh;
+    min-width: 0;
+    width: 100%;
+}
+
+.hospital-dashboard__header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e5e5;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.hospital-dashboard__title {
+    color: #0b3d6e;
+    font-weight: 700;
+    margin: 0;
+}
+
+.hospital-dashboard__search {
+    border-radius: 1.5rem;
+    background-color: #f3f6f9;
+    border-color: transparent;
+}
+
+.hospital-dashboard__search:focus {
+    background-color: #ffffff;
+    border-color: #0176d3;
+    box-shadow: 0 0 0 1px #0176d3;
+}
+
+.hospital-dashboard__icon-btn {
+    border-radius: 50%;
+}
+
+.hospital-dashboard__avatar {
+    background-color: #0b3d6e;
+    color: #ffffff;
+}
+
+.hospital-dashboard__content {
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+.hospital-dashboard__placeholder {
+    min-height: 20rem;
+    border-radius: 0.5rem;
+    border: 1px solid #e5e5e5;
+}
+
+@media (max-width: 768px) {
+    .hospital-dashboard__main {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .hospital-dashboard__content {
+        padding-top: 3.5rem;
+    }
+}
+
+@media (min-width: 769px) {
+    .hospital-dashboard__main {
+        margin-left: 16rem;
+    }
+}

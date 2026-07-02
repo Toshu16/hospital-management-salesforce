@@ -1,0 +1,137 @@
+<template>
+    <template if:true={isLoading}>
+        <div class="slds-align_absolute-center slds-p-around_large">
+            <lightning-spinner alternative-text="Loading dashboard" size="medium"></lightning-spinner>
+        </div>
+    </template>
+
+    <template if:false={isLoading}>
+        <div class="slds-grid slds-wrap slds-gutters">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4 slds-p-bottom_small">
+                <article class="slds-box slds-theme_default dashboard-card">
+                    <div class="slds-media slds-media_center">
+                        <div class="slds-media__figure">
+                            <lightning-icon icon-name="utility:user" size="small"></lightning-icon>
+                        </div>
+                        <div class="slds-media__body">
+                            <p class="slds-text-title_caps slds-text-color_weak">Total Patients</p>
+                            <p class="slds-text-heading_large">{totalPatients}</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4 slds-p-bottom_small">
+                <article class="slds-box slds-theme_default dashboard-card">
+                    <div class="slds-media slds-media_center">
+                        <div class="slds-media__figure">
+                            <lightning-icon icon-name="utility:people" size="small"></lightning-icon>
+                        </div>
+                        <div class="slds-media__body">
+                            <p class="slds-text-title_caps slds-text-color_weak">Total Doctors</p>
+                            <p class="slds-text-heading_large">{totalDoctors}</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4 slds-p-bottom_small">
+                <article class="slds-box slds-theme_default dashboard-card">
+                    <div class="slds-media slds-media_center">
+                        <div class="slds-media__figure">
+                            <lightning-icon icon-name="utility:event" size="small"></lightning-icon>
+                        </div>
+                        <div class="slds-media__body">
+                            <p class="slds-text-title_caps slds-text-color_weak">Today's Appointments</p>
+                            <p class="slds-text-heading_large">{todaysAppointments}</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4 slds-p-bottom_small">
+                <article class="slds-box slds-theme_default dashboard-card">
+                    <div class="slds-media slds-media_center">
+                        <div class="slds-media__figure">
+                            <lightning-icon icon-name="utility:groups" size="small"></lightning-icon>
+                        </div>
+                        <div class="slds-media__body">
+                            <p class="slds-text-title_caps slds-text-color_weak">Staff</p>
+                            <p class="slds-text-heading_large">{totalStaff}</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <div class="slds-grid slds-wrap slds-gutters slds-m-top_medium">
+            <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+                <article class="slds-box slds-theme_default">
+                    <h2 class="slds-text-heading_small slds-m-bottom_small">Recent Appointments</h2>
+                    <template if:true={hasRecentAppointments}>
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <th scope="col"><div class="slds-truncate">ID</div></th>
+                                    <th scope="col"><div class="slds-truncate">Date</div></th>
+                                    <th scope="col"><div class="slds-truncate">Time</div></th>
+                                    <th scope="col"><div class="slds-truncate">Patient</div></th>
+                                    <th scope="col"><div class="slds-truncate">Doctor</div></th>
+                                    <th scope="col"><div class="slds-truncate">Status</div></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={recentAppointments} for:item="appointment">
+                                    <tr key={appointment.id}>
+                                        <td><div class="slds-truncate">{appointment.name}</div></td>
+                                        <td><div class="slds-truncate">{appointment.date}</div></td>
+                                        <td><div class="slds-truncate">{appointment.time}</div></td>
+                                        <td><div class="slds-truncate">{appointment.patient}</div></td>
+                                        <td><div class="slds-truncate">{appointment.doctor}</div></td>
+                                        <td><div class="slds-truncate">{appointment.status}</div></td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </template>
+                    <template if:false={hasRecentAppointments}>
+                        <p class="slds-text-color_weak">No appointments found.</p>
+                    </template>
+                </article>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+                <article class="slds-box slds-theme_default">
+                    <h2 class="slds-text-heading_small slds-m-bottom_small">Recent Patients</h2>
+                    <template if:true={hasRecentPatients}>
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <th scope="col"><div class="slds-truncate">ID</div></th>
+                                    <th scope="col"><div class="slds-truncate">Name</div></th>
+                                    <th scope="col"><div class="slds-truncate">Gender</div></th>
+                                    <th scope="col"><div class="slds-truncate">Phone</div></th>
+                                    <th scope="col"><div class="slds-truncate">Status</div></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={recentPatients} for:item="patient">
+                                    <tr key={patient.id}>
+                                        <td><div class="slds-truncate">{patient.name}</div></td>
+                                        <td><div class="slds-truncate">{patient.patientName}</div></td>
+                                        <td><div class="slds-truncate">{patient.gender}</div></td>
+                                        <td><div class="slds-truncate">{patient.phone}</div></td>
+                                        <td><div class="slds-truncate">{patient.status}</div></td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </template>
+                    <template if:false={hasRecentPatients}>
+                        <p class="slds-text-color_weak">No patients found.</p>
+                    </template>
+                </article>
+            </div>
+        </div>
+    </template>
+</template>

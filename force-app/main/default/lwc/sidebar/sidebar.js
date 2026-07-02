@@ -11,28 +11,12 @@ const MENU_ITEMS = [
 export default class Sidebar extends LightningElement {
     @api activeMenu = 'dashboard';
 
-    isCollapsed = false;
     isMobileOpen = false;
 
     menuItems = MENU_ITEMS;
 
     get sidebarClass() {
-        const classes = ['sidebar'];
-        if (this.isCollapsed) {
-            classes.push('sidebar_collapsed');
-        }
-        if (this.isMobileOpen) {
-            classes.push('sidebar_mobile-open');
-        }
-        return classes.join(' ');
-    }
-
-    get collapseIcon() {
-        return this.isCollapsed ? 'utility:chevronright' : 'utility:chevronleft';
-    }
-
-    get collapseLabel() {
-        return this.isCollapsed ? 'Expand sidebar' : 'Collapse sidebar';
+        return this.isMobileOpen ? 'sidebar sidebar_open' : 'sidebar';
     }
 
     get menuItemsWithState() {
@@ -44,19 +28,25 @@ export default class Sidebar extends LightningElement {
     }
 
     getMenuItemClass(menuId) {
-        const classes = ['sidebar__nav-item'];
+        const classes = [
+            'slds-nav-vertical__action',
+            'sidebar__nav-action'
+        ];
+
         if (menuId === this.activeMenu) {
-            classes.push('sidebar__nav-item_active');
+            classes.push('sidebar__nav-action_active');
         }
+
         return classes.join(' ');
     }
 
     handleMenuClick(event) {
-        const menuId = event.currentTarget.dataset.id;
+        const page = event.currentTarget.dataset.id;
         this.isMobileOpen = false;
+
         this.dispatchEvent(
             new CustomEvent('navigate', {
-                detail: { menuId },
+                detail: page,
                 bubbles: true,
                 composed: true
             })
@@ -65,16 +55,13 @@ export default class Sidebar extends LightningElement {
 
     handleLogout() {
         this.isMobileOpen = false;
+
         this.dispatchEvent(
             new CustomEvent('logout', {
                 bubbles: true,
                 composed: true
             })
         );
-    }
-
-    handleToggleCollapse() {
-        this.isCollapsed = !this.isCollapsed;
     }
 
     handleMobileToggle() {

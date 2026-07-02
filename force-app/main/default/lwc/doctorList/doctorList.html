@@ -1,0 +1,47 @@
+<template>
+    <article class="slds-box slds-theme_default">
+        <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_medium">
+            <div class="slds-col slds-grow">
+                <h2 class="slds-text-heading_medium">Doctors</h2>
+            </div>
+            <div class="slds-col slds-grow-none">
+                <lightning-button label="Add Doctor" variant="brand" onclick={handleAdd}></lightning-button>
+            </div>
+        </div>
+
+        <lightning-input
+            class="slds-m-bottom_medium"
+            type="search"
+            label="Search"
+            variant="label-hidden"
+            placeholder="Search by ID, name, or specialization"
+            value={searchKey}
+            onchange={handleSearchChange}
+        ></lightning-input>
+
+        <template if:true={isLoading}>
+            <div class="slds-align_absolute-center slds-p-around_large">
+                <lightning-spinner alternative-text="Loading doctors" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template if:false={isLoading}>
+            <template if:true={hasDoctors}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={filteredDoctors}
+                    columns={columns}
+                    hide-checkbox-column
+                    onrowaction={handleRowAction}
+                ></lightning-datatable>
+            </template>
+            <template if:false={hasDoctors}>
+                <p class="slds-text-color_weak slds-p-around_medium">No doctors found.</p>
+            </template>
+        </template>
+
+        <template if:true={isDeleting}>
+            <lightning-spinner alternative-text="Deleting doctor" size="small"></lightning-spinner>
+        </template>
+    </article>
+</template>
